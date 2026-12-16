@@ -195,7 +195,7 @@ details summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 <div class="lp-wrap lp-sec"><h2>ทักษะที่ให้เลือก</h2><p class="lead">ครบทั้งด้านเทคนิค ธุรกิจ การสื่อสาร และการทำงานกับคน</p><div class="chips" id="all"></div></div>
 
-<div class="lp-cta"><div class="lp-wrap"><h2>พร้อมรู้แล้วหรือยังว่าคุณเหมาะกับสายงานไหน</h2><button class="go">เริ่มค้นหาสายงาน</button></div></div>
+<div class="lp-cta"><div class="lp-wrap"><h2>พร้อมรู้แล้วหรือยังว่าคุณเหมาะกับสายงานไหน</h2><button class="go">เริ่มค้นหาสายงาน</button><p style="margin:18px 0 0;font-size:.85rem;color:#93a9b8">เว็บไซต์นี้นับจำนวนผู้เข้าชมแบบไม่ระบุตัวตน (ไม่เก็บ IP หรือชื่อ) เพื่อใช้สรุปผลโครงงาน</p></div></div>
 </section>
 
 <section id="board" class="hide">
@@ -233,6 +233,8 @@ details summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 <p class="hint" style="margin-bottom:0">ใช้ชื่อเล่นหรือชื่อที่ไม่ระบุตัวตนได้ ไม่ต้องกรอกชื่อจริง</p>
 <div class="fld">
 <label>ระดับชั้น<select id="level"><option value="">ไม่ระบุ</option><option>ปวช.1</option><option>ปวช.2</option><option>ปวช.3</option><option>ปวส.1</option><option>ปวส.2</option><option>อื่น ๆ</option></select></label>
+<label>เพศ<select id="gender"><option value="">ไม่ระบุ</option><option>ชาย</option><option>หญิง</option><option>อื่น ๆ</option></select></label>
+<label>อายุ (ปี)<input type="number" id="age" inputmode="numeric" min="10" max="99" placeholder="เช่น 18"></label>
 <label>ชื่อเล่นที่จะแสดงบนบอร์ด (ต้องกรอกถ้าติ๊กยินยอม)<input type="text" id="nick" maxlength="40" placeholder="เช่น เดฟ" autocomplete="off"></label>
 </div>
 <label class="agree"><input type="checkbox" id="consent"><span>ยินยอมให้บันทึกผลลงใน Google Sheet ของโครงงานเพื่อใช้ในงานวิจัย และแสดงชื่อเล่นกับสายงานอันดับ 1 ของฉันบนบอร์ดสายงานของเว็บไซต์ (ถ้าไม่ติ๊ก จะไม่บันทึกและไม่แสดงบนบอร์ด)</span></label>
@@ -355,10 +357,10 @@ $("n2").onclick=async()=>{
   RID="R"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   if(!$("consent").checked){msg.textContent="ผลนี้ไม่ได้ถูกบันทึกและไม่แสดงบนบอร์ด เพราะคุณไม่ได้ติ๊กยินยอม";return}
   msg.textContent="กำลังบันทึกผล…";
-  const res=await post({type:"result",id:RID,board:true,level:$("level").value,nick:$("nick").value.trim().slice(0,40),strengths:[...st.s].map(k=>SKILLS[k]),weaknesses:[...st.w].map(k=>SKILLS[k]),top3:r.map(c=>({n:c.n,pct:c.pct}))});
+  const res=await post({type:"result",id:RID,board:true,level:$("level").value,gender:$("gender").value,age:$("age").value?Math.round(+$("age").value):"",nick:$("nick").value.trim().slice(0,40),strengths:[...st.s].map(k=>SKILLS[k]),weaknesses:[...st.w].map(k=>SKILLS[k]),top3:r.map(c=>({n:c.n,pct:c.pct}))});
   msg.textContent=res==="ok"?"ส่งผลของคุณแล้ว ✓ ชื่อเล่นกับสายงานอันดับ 1 จะขึ้นบนบอร์ดสายงาน":res==="noconfig"?"ยังไม่ได้ตั้งค่าการเชื่อมต่อ Google Sheet":"บันทึกไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่";
 };
-$("again").onclick=()=>{st.s.clear();st.w.clear();refresh();document.querySelectorAll("#satForm input").forEach(i=>i.checked=false);$("comment").value="";$("satMsg").textContent="";$("satBtn").disabled=false;$("sat").open=false;$("saveMsg").textContent="";show(1)};
+$("again").onclick=()=>{$("level").value="";$("gender").value="";$("age").value="";$("nick").value="";$("consent").checked=false;$("nickWarn").textContent="";st.s.clear();st.w.clear();refresh();document.querySelectorAll("#satForm input").forEach(i=>i.checked=false);$("comment").value="";$("satMsg").textContent="";$("satBtn").disabled=false;$("sat").open=false;$("saveMsg").textContent="";show(1)};
 
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let bdTimer=null;
@@ -392,6 +394,15 @@ $("navBoard").onclick=openBoard;$("toBoard").onclick=openBoard;$("bdHome").oncli
 $("bdStart").onclick=()=>{try{history.replaceState(null,"",location.pathname)}catch(e){}go()};
 $("nick").addEventListener("input",()=>{$("nickWarn").textContent=""});
 if(location.hash==="#board")openBoard();
+
+(function(){try{
+  let v=localStorage.getItem("dbt_vid");
+  if(!v){v="V"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("dbt_vid",v)}
+  if(SHEET_URL&&!sessionStorage.getItem("dbt_seen")){
+    sessionStorage.setItem("dbt_seen","1");
+    fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"visit",vid:v,page:location.hash==="#board"?"board":"home"}),keepalive:true}).catch(()=>{});
+  }
+}catch(e){}})();
 </script>
 </body>
 </html>

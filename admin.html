@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f2233">
+<title>แอดมิน – DBT Compass</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#12263a;--mute:#5b6b7a;--line:#d5dfe6;--acc:#0f8f7e;--accbg:#dff3ef;--bar:#0f8f7e;--bar2:#c2570c;--btn:#12263a;--onbtn:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1a26;--card:#152636;--ink:#e8f0f6;--mute:#93a5b5;--line:#264055;--acc:#4fd1bd;--accbg:#123a37;--bar:#4fd1bd;--bar2:#f4a261;--btn:#4fd1bd;--onbtn:#0d1a26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.15rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.btn{font:inherit;font-weight:500;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--btn);color:var(--onbtn);touch-action:manipulation}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+#login{max-width:380px;margin:12vh auto 0}
+#login .card{padding:24px}
+.msg{color:var(--bar2);min-height:1.5em;margin:10px 0 0;font-size:.92rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top .acts{display:flex;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:1.9rem;line-height:1.2}
+.kpi span{color:var(--mute);font-size:.9rem}
+.kpi small{display:block;color:var(--acc);font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.bars{display:grid;gap:8px;margin-top:10px}
+.br{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-size:.93rem}
+.br .l{overflow-wrap:anywhere}
+.tr{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--bar);border-radius:7px;transition:width .5s}
+.tr i.o{background:var(--bar2)}
+.br .v{font-variant-numeric:tabular-nums;color:var(--mute);min-width:3.2em;text-align:right}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tbl th{color:var(--mute);font-weight:500}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.days{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:12px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.day i{display:block;width:100%;max-width:34px;background:var(--bar);border-radius:6px 6px 0 0;min-height:2px}
+.day em{font-style:normal;font-size:.72rem;color:var(--mute);margin-top:4px}
+.day b{font-size:.78rem;font-weight:500}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.row label{color:var(--mute);font-size:.9rem}
+.row select{width:auto;min-width:160px}
+.empty{color:var(--mute);padding:8px 0}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="login">
+<div class="card">
+<h1>แอดมิน DBT Compass</h1>
+<p class="sub">กรอกรหัสผ่านเพื่อดูสถิติ</p>
+<form id="lf" autocomplete="on">
+<label for="pw" class="sub" style="display:block;margin:0 0 4px">รหัสผ่าน</label>
+<input type="password" id="pw" autocomplete="current-password" required>
+<button class="btn" id="lb" type="submit" style="width:100%;margin-top:14px">เข้าสู่ระบบ</button>
+</form>
+<p class="msg" id="lm" role="alert"></p>
+</div>
+</section>
+
+<section id="dash" class="hide">
+<div class="top"><div><h1>สถิติ DBT Compass</h1><p class="sub" style="margin:0" id="upd"></p></div>
+<div class="acts"><button class="btn ghost" id="rf">รีเฟรช</button><button class="btn ghost" id="lo">ออกจากระบบ</button></div></div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="card">
+<h2>สายงานที่นิยมที่สุด</h2>
+<p class="sub">นับจากสายงานอันดับ 1 ของผู้ที่ยินยอมให้บันทึกผล</p>
+<div class="row"><label for="lv">ระดับชั้น</label><select id="lv"></select><span class="sub" id="lvn" style="margin:0"></span></div>
+<div class="bars" id="careerBars"></div>
+<div class="scroll"><table class="tbl" id="careerTbl"></table></div>
+</div>
+
+<div class="card">
+<h2>สายงานนิยมที่สุดแยกตามระดับชั้น</h2>
+<div class="scroll"><table class="tbl" id="byLevel"></table></div>
+</div>
+
+<div class="card">
+<h2>ความพึงพอใจของผู้ใช้</h2>
+<p class="sub" id="satN"></p>
+<div class="scroll"><table class="tbl" id="satTbl"></table></div>
+</div>
+
+<div class="grid2">
+<div class="card"><h2>เพศ</h2><div class="bars" id="gBars"></div></div>
+<div class="card"><h2>อายุ</h2><p class="sub" id="ageSum" style="margin-bottom:0"></p><div class="bars" id="aBars"></div></div>
+</div>
+
+<div class="card">
+<h2>จำนวนผู้เข้าชม 14 วันล่าสุด</h2>
+<p class="sub">แท่ง = จำนวนครั้งที่เข้าชม ตัวเลขใต้แท่ง = วันที่</p>
+<div class="days" id="days"></div>
+</div>
+
+<div class="grid2">
+<div class="card"><h2>จุดแข็งที่เลือกมากที่สุด</h2><p class="sub" id="sN" style="margin-bottom:0"></p><div class="bars" id="sBars"></div></div>
+<div class="card"><h2>จุดอ่อนที่เลือกมากที่สุด</h2><p class="sub" id="wN" style="margin-bottom:0"></p><div class="bars" id="wBars"></div></div>
+</div>
+
+<p class="sub" style="margin-top:20px">ข้อมูลผู้ใช้ในหน้านี้เป็นข้อมูลรวม ไม่แสดงชื่อเล่น ผู้เข้าชมนับตามอุปกรณ์/เบราว์เซอร์ (ไม่เก็บ IP)</p>
+</section>
+</div>
+
+<script>
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzMc5S2udMQn0ejHNSi4o1ua6ggqGcf3UboFltI8wqYP3wdmS7h5oGl6CZK-woCzUhDJA/exec";
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LEVELS=["ปวช.1","ปวช.2","ปวช.3","ปวส.1","ปวส.2","อื่น ๆ","ไม่ระบุ"];
+const SAT=[["ด้านการใช้งานง่าย",["เข้าใจวิธีใช้งานเว็บไซต์ได้ง่าย","ขั้นตอนการเลือกทักษะไม่ซับซ้อน","กดปุ่มและอ่านข้อความได้สะดวกบนหน้าจอ"]],["ด้านการออกแบบ",["หน้าตาเว็บไซต์สวยงามน่าใช้","ตัวอักษร สี และการจัดวางอ่านง่าย","แสดงผลได้เหมาะสมกับอุปกรณ์ที่ใช้"]],["ด้านความถูกต้องและประโยชน์ของคำแนะนำ",["สายงานที่แนะนำตรงกับความสามารถของฉัน","ข้อมูลทักษะที่ควรเสริมเป็นประโยชน์","เหตุผลที่แสดงช่วยให้เข้าใจผลการแนะนำ"]],["ด้านภาพรวม",["พึงพอใจต่อเว็บไซต์โดยรวม","จะแนะนำเว็บไซต์นี้ให้เพื่อนใช้","อยากกลับมาใช้อีกเมื่อมีทักษะใหม่"]]];
+let DATA=null;
+
+async function api(body){
+  const r=await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  return r.json();
+}
+function show(loggedIn){$("login").classList.toggle("hide",loggedIn);$("dash").classList.toggle("hide",!loggedIn)}
+
+$("lf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=$("lb"),m=$("lm");b.disabled=true;m.textContent="กำลังตรวจสอบ…";
+  try{
+    const d=await api({type:"login",password:$("pw").value});
+    if(d.ok){sessionStorage.setItem("dbt_admin",d.token);$("pw").value="";m.textContent="";await load()}
+    else m.textContent=d.error||"เข้าสู่ระบบไม่สำเร็จ";
+  }catch(err){m.textContent="เชื่อมต่อไม่ได้ ตรวจสอบอินเทอร์เน็ตและว่า Deploy Apps Script เวอร์ชันล่าสุดแล้ว"}
+  b.disabled=false;
+});
+$("lo").onclick=async()=>{const t=sessionStorage.getItem("dbt_admin");sessionStorage.removeItem("dbt_admin");DATA=null;show(false);if(t)try{await api({type:"logout",token:t})}catch(e){}};
+$("rf").onclick=()=>load();
+$("lv").onchange=renderCareers;
+
+async function load(){
+  const t=sessionStorage.getItem("dbt_admin");
+  if(!t){show(false);return}
+  $("rf").disabled=true;
+  try{
+    const d=await api({type:"stats",token:t});
+    if(!d.ok){
+      sessionStorage.removeItem("dbt_admin");show(false);
+      $("lm").textContent=d.error==="unauthorized"?"เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่":(d.error||"โหลดข้อมูลไม่สำเร็จ");
+    }else{DATA=d;show(true);render()}
+  }catch(e){show(false);$("lm").textContent="โหลดข้อมูลไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่"}
+  $("rf").disabled=false;
+}
+
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const sd=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+const f2=x=>(Math.round(x*100)/100).toFixed(2);
+const interp=m=>m>=4.51?"มากที่สุด":m>=3.51?"มาก":m>=2.51?"ปานกลาง":m>=1.51?"น้อย":"น้อยที่สุด";
+function bars(items,{cls="",fmt=v=>v}={}){
+  if(!items.length)return '<p class="empty">ยังไม่มีข้อมูล</p>';
+  const max=Math.max(...items.map(i=>i[1]))||1;
+  return items.map(([l,v,extra])=>`<div class="br"><span class="l">${esc(l)}</span><span class="tr"><i class="${cls}" style="width:${Math.max(2,v/max*100)}%"></i></span><span class="v">${fmt(v,extra)}</span></div>`).join("");
+}
+function countBy(arr){const m={};arr.forEach(x=>m[x]=(m[x]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function lvKey(r){return r.l||"ไม่ระบุ"}
+
+function render(){
+  const D=DATA,R=D.results,S=D.sat,V=D.visits;
+  $("upd").textContent="อัปเดตล่าสุด "+new Date().toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"});
+  const all=S.map(a=>mean(a));
+  $("kpis").innerHTML=[
+    [V.total,"ครั้งที่เข้าชมเว็บไซต์",""],
+    [V.unique,"ผู้เข้าชม (ไม่ซ้ำอุปกรณ์)",""],
+    [R.length,"ผู้ทำแบบประเมิน (ยินยอมบันทึก)",""],
+    [S.length,"ผู้ตอบแบบประเมินความพึงพอใจ",""],
+    [S.length?f2(mean(all)):"-","ค่าเฉลี่ยความพึงพอใจ (เต็ม 5)",S.length?interp(mean(all)):""]
+  ].map(([b,t,sm])=>`<div class="kpi"><b>${b}</b><span>${t}</span>${sm?`<small>ระดับ${sm}</small>`:""}</div>`).join("");
+
+  const present=[...new Set(R.map(lvKey))].sort((a,b)=>LEVELS.indexOf(a)-LEVELS.indexOf(b));
+  const cur=$("lv").value||"__all";
+  $("lv").innerHTML='<option value="__all">ทุกระดับ</option>'+present.map(l=>`<option>${esc(l)}</option>`).join("");
+  $("lv").value=present.includes(cur)||cur==="__all"?cur:"__all";
+  renderCareers();
+
+  $("byLevel").innerHTML=present.length?'<tr><th>ระดับชั้น</th><th class="n">จำนวนคน</th><th>สายงานนิยมที่สุด</th><th class="n">จำนวน</th></tr>'+present.map(l=>{
+    const rows=R.filter(r=>lvKey(r)===l),top=countBy(rows.map(r=>r.c).filter(Boolean))[0]||["-",0];
+    return `<tr><td>${esc(l)}</td><td class="n">${rows.length}</td><td>${esc(top[0])}</td><td class="n">${top[1]}</td></tr>`}).join(""):'<tr><td class="empty">ยังไม่มีข้อมูล</td></tr>';
+
+  // satisfaction
+  if(!S.length){$("satN").textContent="ยังไม่มีผู้ตอบแบบประเมิน";$("satTbl").innerHTML=""}
+  else{
+    $("satN").textContent=`จากผู้ตอบ ${S.length} คน เกณฑ์แปลผล: 4.51–5.00 มากที่สุด, 3.51–4.50 มาก, 2.51–3.50 ปานกลาง, 1.51–2.50 น้อย, 1.00–1.50 น้อยที่สุด`;
+    let n=0,h='<tr><th>หัวข้อ</th><th class="n">ค่าเฉลี่ย</th><th class="n">S.D.</th><th>ระดับ</th></tr>';
+    SAT.forEach(([asp,qs])=>{
+      const idx=qs.map(()=>n++);
+      const per=S.map(a=>mean(idx.map(i=>a[i])));
+      h+=`<tr style="background:var(--accbg)"><td><b>${esc(asp)}</b></td><td class="n"><b>${f2(mean(per))}</b></td><td class="n"><b>${f2(sd(per))}</b></td><td><b>${interp(mean(per))}</b></td></tr>`;
+      qs.forEach((q,j)=>{const col=S.map(a=>a[idx[j]]);h+=`<tr><td>${idx[j]+1}. ${esc(q)}</td><td class="n">${f2(mean(col))}</td><td class="n">${f2(sd(col))}</td><td>${interp(mean(col))}</td></tr>`});
+    });
+    h+=`<tr style="background:var(--accbg)"><td><b>รวมทุกด้าน</b></td><td class="n"><b>${f2(mean(all))}</b></td><td class="n"><b>${f2(sd(all))}</b></td><td><b>${interp(mean(all))}</b></td></tr>`;
+    $("satTbl").innerHTML=h;
+  }
+
+  // gender / age
+  $("gBars").innerHTML=bars(countBy(R.map(r=>r.g||"ไม่ระบุ")),{fmt:(v)=>`${v} (${Math.round(v/R.length*100)}%)`});
+  const ages=R.map(r=>r.a).filter(Boolean);
+  $("ageSum").textContent=ages.length?`เฉลี่ย ${f2(mean(ages))} ปี (ต่ำสุด ${Math.min(...ages)} สูงสุด ${Math.max(...ages)}, ตอบ ${ages.length} คน)`:"ยังไม่มีผู้กรอกอายุ";
+  const grp=a=>!a?"ไม่ระบุ":a<16?"ต่ำกว่า 16 ปี":a<=17?"16–17 ปี":a<=19?"18–19 ปี":a<=21?"20–21 ปี":"22 ปีขึ้นไป";
+  const order=["ต่ำกว่า 16 ปี","16–17 ปี","18–19 ปี","20–21 ปี","22 ปีขึ้นไป","ไม่ระบุ"];
+  const gc=Object.fromEntries(countBy(R.map(r=>grp(r.a))));
+  $("aBars").innerHTML=bars(order.filter(k=>gc[k]).map(k=>[k,gc[k]]),{fmt:v=>v});
+
+  // visits per day
+  const days=V.days,mx=Math.max(1,...days.map(d=>d.v));
+  $("days").innerHTML=days.map(d=>`<div class="day" title="${d.d}: เข้าชม ${d.v} ครั้ง, ไม่ซ้ำ ${d.u}"><b>${d.v}</b><i style="height:${Math.max(2,d.v/mx*100)}px"></i><em>${d.d.slice(8)}/${d.d.slice(5,7)}</em></div>`).join("");
+  renderSkills();
+}
+
+function filtered(){const l=$("lv").value;return l==="__all"?DATA.results:DATA.results.filter(r=>lvKey(r)===l)}
+function renderCareers(){
+  if(!DATA)return;
+  const rows=filtered(),n=rows.length;
+  $("lvn").textContent=`ผู้ทำแบบประเมิน ${n} คน`;
+  const m={};rows.forEach(r=>{if(!r.c)return;(m[r.c]=m[r.c]||[]).push(r.p)});
+  const list=Object.entries(m).map(([c,p])=>[c,p.length,mean(p)]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+  $("careerBars").innerHTML=bars(list.slice(0,10).map(x=>[x[0],x[1]]),{fmt:v=>`${v} คน`});
+  $("careerTbl").innerHTML=list.length?'<tr><th>อันดับ</th><th>สายงาน</th><th class="n">จำนวนคน</th><th class="n">ร้อยละ</th><th class="n">ความเหมาะสมเฉลี่ย (%)</th></tr>'+list.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x[0])}</td><td class="n">${x[1]}</td><td class="n">${Math.round(x[1]/n*100)}%</td><td class="n">${f2(x[2])}</td></tr>`).join(""):"";
+  renderSkills();
+}
+function renderSkills(){
+  const rows=filtered();
+  const top=k=>countBy(rows.flatMap(r=>r[k])).slice(0,10);
+  $("sN").textContent=`ระดับชั้นที่เลือกด้านบน (${rows.length} คน)`;$("wN").textContent=$("sN").textContent;
+  $("sBars").innerHTML=bars(top("s"),{fmt:v=>v});
+  $("wBars").innerHTML=bars(top("w"),{cls:"o",fmt:v=>v});
+}
+
+if(sessionStorage.getItem("dbt_admin"))load();
+</script>
+</body>
+</html>
